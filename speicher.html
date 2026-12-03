@@ -205,6 +205,86 @@
     body{background:#fff}
     .card{box-shadow:none;break-inside:avoid}
   }
+
+  /* ===================== Bosch-Stil (angelehnt an den Bosch Brand Guide / Bosch Frontend Kit) =====================
+     Bosch Red, Bosch Blue und Graustufen, eckige Formen, flache Flächen ohne Schatten, Supergraphic als Farbband. */
+  :root{
+    --bosch:#ed0007; --bosch-blue:#007bc0; --bosch-blue-dunkel:#00629a; --bosch-violet:#9e2896; --bosch-fuchsia:#9e2896;
+    --b-tuerkis:#18837e; --b-gruen:#00884a; --b-gelb:#ffcf00;
+    --ink:#000000; --ink-soft:#43464a; --ink-faint:#71767c;
+    --line:#c1c7cc; --line-soft:#e0e2e5;
+    --paper:#ffffff; --panel:#eff1f2; --panel2:#e0e2e5;
+    --ok:#00884a; --ok-bg:#e2f5e7; --warn:#8a5a00; --warn-bg:#fff4c2; --bad:#ed0007; --bad-bg:#ffecec;
+    --accent:#007bc0; --accent-bg:#e8f1ff;
+    --k-puffer:#00884a; --k-ww:#ffcf00; --k-biv:#18837e; --k-kombi:#9e2896;
+    --shadow:none; --shadow-lg:0 4px 16px rgba(0,0,0,.12);
+    --radius:0; --radius-sm:0;
+  }
+  [data-theme="dark"]{
+    --ink:#ffffff; --ink-soft:#c1c7cc; --ink-faint:#a4abb3;
+    --line:#595e62; --line-soft:#43464a;
+    --paper:#1a1c1d; --panel:#2e3033; --panel2:#43464a;
+    --bosch-blue:#56b0ff; --bosch-blue-dunkel:#9dc9ff; --accent:#56b0ff; --accent-bg:rgba(86,176,255,.14);
+    --ok:#5ec27e; --ok-bg:#103a22; --warn:#ffdf6b; --warn-bg:#3d3200; --bad:#ff6a6a; --bad-bg:#4a1214;
+    --shadow:none;
+  }
+  body{font-family:"Bosch Sans","Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--paper)}
+  [data-theme="dark"] body{background:var(--paper)}
+  header.top{border-bottom:1px solid var(--line-soft);box-shadow:none;padding:22px 0 14px}
+  header.top::after{top:0;bottom:auto;height:6px;
+       background:linear-gradient(90deg,#ed0007 0%,#9e2896 25%,#007bc0 50%,#18837e 75%,#00884a 100%)}
+  .logo{font-weight:700;font-size:22px;letter-spacing:.5px;color:var(--bosch);display:flex;align-items:baseline;gap:14px}
+  .logo span{font-weight:400;font-size:20px;color:var(--ink);letter-spacing:0;padding-left:14px;border-left:1px solid var(--line)}
+  .badge,.knopf,.modus,.modus button,.tag,.wpliste button,.bildwahl button,.toast,.vglknopf,select,input[type=search],
+  .kern div,.hinweis,.sp,.massbild img,.detailfoto,.sp .minifoto,table.vgl img{border-radius:0}
+  .badge{background:transparent;border:0;padding:0 10px;border-left:1px solid var(--line-soft)}
+  .badge b{color:var(--ink)}
+  .knopf{background:transparent;border:1px solid var(--bosch-blue);color:var(--bosch-blue);height:36px;padding:0 14px}
+  .knopf:hover{background:var(--accent-bg);color:var(--bosch-blue-dunkel);border-color:var(--bosch-blue-dunkel)}
+  .knopf.primaer{background:var(--bosch-blue);color:#fff}
+  .knopf.primaer:hover{background:var(--bosch-blue-dunkel);filter:none}
+  .card{border:0;border-top:1px solid var(--line-soft);background:transparent;margin-bottom:26px}
+  .card > h2{color:var(--ink);font-size:20px;font-weight:700;padding:16px 0 10px;border-bottom:0}
+  .card .inhalt{padding:4px 0 8px}
+  /* Umschalter als Reiter mit blauer Unterstreichung */
+  .modus{background:transparent;border:0;border-bottom:1px solid var(--line);padding:0;gap:0}
+  .modus button{border-bottom:3px solid transparent;padding:10px 18px;color:var(--ink-soft);font-weight:400}
+  .modus button:hover{color:var(--bosch-blue)}
+  .modus button.an{background:transparent;box-shadow:none;color:var(--bosch-blue);border-bottom-color:var(--bosch-blue);font-weight:700}
+  /* Eingabefelder wie im Frontend Kit: graue Fläche, Linie unten */
+  select,input[type=search]{background:var(--panel);border:0;border-bottom:1px solid var(--ink);font-weight:400;padding:10px 12px}
+  [data-theme="dark"] select,[data-theme="dark"] input[type=search]{background:var(--panel);border-bottom-color:var(--ink-soft)}
+  select:focus,input:focus{border-bottom:2px solid var(--bosch-blue);box-shadow:none}
+  label.feld{font-weight:400;color:var(--ink-soft)}
+  input[type=checkbox]{accent-color:var(--bosch-blue)}
+  /* Ergebnis-Spalten: Kategorie als Farbbalken, Kopf neutral */
+  .spalte{border:1px solid var(--line-soft);border-top:4px solid var(--k-ww);background:var(--paper)}
+  .spalte[data-k=puffer]{border-top-color:var(--k-puffer)} .spalte[data-k=ww]{border-top-color:var(--k-ww)}
+  .spalte[data-k=biv]{border-top-color:var(--k-biv)} .spalte[data-k=kombi]{border-top-color:var(--k-kombi)}
+  .spalte h3,.spalte[data-k=puffer] h3,.spalte[data-k=ww] h3,.spalte[data-k=biv] h3,.spalte[data-k=kombi] h3{
+       background:var(--panel);color:var(--ink);font-size:15px;padding:10px 12px}
+  [data-theme="dark"] .spalte h3{color:var(--ink)}
+  .sp{border:0;border-left:3px solid transparent}
+  .sp:hover{background:var(--panel);border-color:transparent;border-left-color:var(--line)}
+  .sp.an{background:var(--accent-bg);border-left-color:var(--bosch-blue)}
+  .sp b{font-weight:700}
+  .tag{font-weight:400;padding:1px 6px}
+  .tag.zwei,.tag.kat{color:var(--bosch-blue)}
+  .vglknopf.an,.knopf.primaer{background:var(--bosch-blue)}
+  .hyd > div,.kern div{background:var(--panel);border:0}
+  details.erkl summary,details.mehr summary,.hinweis.info{color:var(--bosch-blue)}
+  details.mehr{border:0;border-top:1px solid var(--line-soft);background:transparent}
+  details.mehr summary{padding:10px 0;font-weight:700}
+  details.mehr > div{padding:0 0 12px}
+  .hz{border:1px solid var(--line-soft)}
+  .hz .foto{border-bottom:1px solid var(--line-soft)}
+  h4{color:var(--ink);font-size:14px;text-transform:none;letter-spacing:0;font-weight:700}
+  .detail-kopf h1{font-weight:700;font-size:28px}
+  .wpliste button{background:var(--panel);border:0;border-bottom:2px solid transparent}
+  .wpliste button:hover{border-bottom-color:var(--bosch-blue);color:var(--bosch-blue)}
+  .wpliste button.bed{border:0;border-bottom:2px solid var(--warn)}
+  .wpliste button.kat{border:0;border-bottom:2px dashed var(--bosch-blue)}
+  footer{border-top:1px solid var(--line-soft);padding-top:12px}
 </style>
 </head>
 <body>

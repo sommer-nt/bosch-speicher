@@ -1,9 +1,26 @@
-# Bosch-Blau als Akzent – getrennt für Hell und Dunkel, damit der Schalter im Tool umschalten kann
+# Bosch-Stil (angelehnt an den Bosch Brand Guide): Bosch Blue als Akzent, eckige Formen, Graustufen.
+# Getrennt für Hell und Dunkel, damit der Schalter im Tool umschalten kann.
+[theme]
+baseRadius = "none"
+buttonRadius = "none"
+font = "'Bosch Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+headingFont = "'Bosch Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+
 [theme.light]
-primaryColor = "#005691"
+primaryColor = "#007bc0"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eff1f2"
+textColor = "#000000"
+borderColor = "#e0e2e5"
+linkColor = "#007bc0"
 
 [theme.dark]
-primaryColor = "#4fa3e0"
+primaryColor = "#56b0ff"
+backgroundColor = "#1a1c1d"
+secondaryBackgroundColor = "#2e3033"
+textColor = "#ffffff"
+borderColor = "#43464a"
+linkColor = "#56b0ff"
 
 [browser]
 gatherUsageStats = false

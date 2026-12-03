@@ -11,8 +11,9 @@ import streamlit as st
 from speicher import logik as SP
 from speicher import ENTWICKLER
 
-KAT_FARBE = {"puffer": ("#92d050", "#5f8f2c"), "ww": ("#ffc000", "#a77d00"), "biv": ("#bdd7ee", "#3d6285"),
-             "kombi": ("#cc99ff", "#7a4fae")}
+# Kategorie-Farben aus der Bosch-Palette (Reihenfolge wie Excel: Puffer grün, WW gelb, biv. türkis, Kombi violett)
+KAT_FARBE = {"puffer": ("#00884a", "#00884a"), "ww": ("#ffcf00", "#ffcf00"), "biv": ("#18837e", "#18837e"),
+             "kombi": ("#9e2896", "#9e2896")}
 E = html.escape
 
 
@@ -74,9 +75,10 @@ def _spalten(gruppen: dict, d: dict, F: dict, dunkel: bool, mobil: bool) -> None
         for (k, titel), col in zip(reihe, st.columns(len(reihe))):
             eintraege = gruppen[k]
             farbe = KAT_FARBE[k][1 if dunkel else 0]
-            col.markdown(f'<div style="background:{farbe};color:{"#fff" if dunkel else "#141e29"};font-weight:700;'
-                         f'border-radius:10px 10px 0 0;padding:7px 12px;display:flex;justify-content:space-between">'
-                         f'{E(titel)}<span style="opacity:.75">{len(eintraege)}</span></div>', unsafe_allow_html=True)
+            col.markdown(f'<div style="background:{"#2e3033" if dunkel else "#eff1f2"};border-top:4px solid {farbe};'
+                         f'color:{F["text"]};font-weight:700;padding:8px 12px;display:flex;justify-content:space-between">'
+                         f'{E(titel)}<span style="font-weight:400;color:{F["leise"]}">{len(eintraege)}</span></div>',
+                         unsafe_allow_html=True)
             with col.container(border=True):
                 if not eintraege:
                     st.caption("kein Speicher")

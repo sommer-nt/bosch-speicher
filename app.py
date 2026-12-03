@@ -28,23 +28,28 @@ except Exception:  # noqa: BLE001
     _ua = ""
 MOBIL = any(t in _ua for t in ("iPhone", "iPod", "Android", "Mobile"))
 
-F = dict(seite="#0b1016", kachel="#131b24", linie="rgba(255,255,255,.07)", text="#e8eef4", leise="#8fa1b3",
-         akzent="#4fa3e0", akzent_bg="rgba(79,163,224,.12)", gruen="#3ecf6e", gelb="#f2c14e", rot="#ff5a6a") if DUNKEL else \
-    dict(seite="#f3f5f8", kachel="#ffffff", linie="rgba(16,24,40,.07)", text="#101828", leise="#667085",
-         akzent="#005691", akzent_bg="rgba(0,86,145,.08)", gruen="#12b76a", gelb="#f79009", rot="#e5484d")
+F = dict(seite="#1a1c1d", kachel="#2e3033", linie="#43464a", text="#ffffff", leise="#a4abb3",
+         akzent="#56b0ff", akzent_bg="rgba(86,176,255,.14)", gruen="#5ec27e", gelb="#ffdf6b", rot="#ff6a6a") if DUNKEL else \
+    dict(seite="#ffffff", kachel="#ffffff", linie="#e0e2e5", text="#000000", leise="#71767c",
+         akzent="#007bc0", akzent_bg="#e8f1ff", gruen="#00884a", gelb="#8a5a00", rot="#ed0007")
 
+# Bosch-Stil (angelehnt an den Bosch Brand Guide): Supergraphic als Farbband oben, Bosch Red im Schriftzug,
+# Bosch Blue als Akzent, eckige Formen, flache Flächen.
 st.markdown(f"""<style>
 .stApp {{background:{F['seite']}}}
 header[data-testid="stHeader"] {{background:transparent}}
-.block-container {{padding-top:2.4rem; max-width:min(1600px, 98vw)}}
-.superband {{position:fixed; top:0; left:0; right:0; height:4px; z-index:999990;
-            background:linear-gradient(90deg,#e20015 0%,#b90276 22%,#50237f 44%,#005691 70%,#008ecf 100%)}}
-.marke {{font-weight:800; font-size:22px; letter-spacing:.2px; color:#e20015; line-height:1.1}}
-.marke span {{color:{F['text']}}}
-.marke small {{display:block; font-size:12px; font-weight:500; color:{F['leise']}; letter-spacing:0; margin-top:2px}}
+.block-container {{padding-top:2.6rem; max-width:min(1600px, 98vw)}}
+.superband {{position:fixed; top:0; left:0; right:0; height:6px; z-index:999990;
+            background:linear-gradient(90deg,#ed0007 0%,#9e2896 25%,#007bc0 50%,#18837e 75%,#00884a 100%)}}
+.marke {{font-weight:700; font-size:22px; letter-spacing:.5px; color:#ed0007; line-height:1.1;
+        padding-bottom:12px; border-bottom:1px solid {F['linie']}}}
+.marke span {{color:{F['text']}; font-weight:400; font-size:20px; letter-spacing:0; margin-left:10px;
+             padding-left:12px; border-left:1px solid {F['linie']}}}
+.marke small {{display:block; font-size:12px; font-weight:400; color:{F['leise']}; letter-spacing:0; margin-top:6px}}
 .g-zeile {{display:flex; justify-content:space-between; font-size:13px; padding:4px 0;
           border-bottom:1px solid {F['linie']}; color:{F['text']}}}
 .g-zeile span {{color:{F['leise']}}}
+h1, h2, h3, h4 {{font-weight:700 !important}}
 </style><div class="superband"></div>""", unsafe_allow_html=True)
 
 

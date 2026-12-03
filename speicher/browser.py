@@ -12,10 +12,10 @@ ANMELDE_KEY = "bosch_speicher_anmeldung"
 
 HTML = '<button class="theme" type="button" title="Hell / Dunkel umschalten" aria-label="Farbschema umschalten">☾</button>'
 CSS = """
-.theme {width:38px; height:32px; border:1px solid rgba(128,128,128,.35); background:transparent; border-radius:20px;
+.theme {width:38px; height:32px; border:1px solid rgba(128,128,128,.35); background:transparent; border-radius:0;
         cursor:pointer; font-size:15px; line-height:1; color:inherit; display:inline-flex; align-items:center;
         justify-content:center; padding:0; transition:.18s}
-.theme:hover {border-color:#005691; color:#005691; box-shadow:0 0 0 3px rgba(0,86,145,.12)}
+.theme:hover {border-color:#007bc0; color:#007bc0}
 """
 JS = """
 export default function (component) {
