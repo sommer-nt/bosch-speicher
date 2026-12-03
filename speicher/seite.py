@@ -18,8 +18,8 @@ E = html.escape
 
 
 def _foto(s: dict):
-    """Pfad zum Produktfoto aus dem Katalog (oder None)."""
-    f = (s.get("katalog") or {}).get("foto")
+    """Pfad zum Produktfoto: offizielles Foto aus den ARGE-Stammdaten, sonst aus dem Katalog (oder None)."""
+    f = s.get("foto") or (s.get("katalog") or {}).get("foto")
     p = SP.ORDNER / "speicher" / "fotos" / f"{f}.jpg" if f else None
     return p if p and p.exists() else None
 

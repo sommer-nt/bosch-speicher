@@ -621,6 +621,14 @@ def nachbearbeiten(daten: dict) -> None:
                 if familie[w["id"]] == familie[wid] and w["id"] not in s["notiz"] and s["kombi"].get(w["id"]):
                     s["notiz"][w["id"]] = text
                     s.setdefault("notiz_baureihe", []).append(w["id"])
+    # Offizielle Produktfotos aus den ARGE-Stammdaten (tools/fotos_import.py) – vor dem Katalogfoto
+    fotos_pfad = DATEN.parent / "speicher_fotos.json"
+    fotos = json.loads(fotos_pfad.read_text(encoding="utf-8"))["fotos"] if fotos_pfad.exists() else {}
+    for s in sp:
+        s.pop("foto", None)
+        f = next((fotos[t] for t in s["ttnr"] if t in fotos), None)
+        if f:
+            s["foto"] = f
     daten["erklaerungen"] = ERKLAERUNGEN
     daten["erklaerung_einleitung"] = "Die Kommentare „4-Punkt-Anbindung“ und „Pendelpuffer“ in der Matrix beschreiben, wie der Pufferspeicher hydraulisch eingebunden wird:"
     daten["hinweise_freigabe"] = HINWEISE_FREIGABE
@@ -735,7 +743,7 @@ def html_einbetten(daten: dict) -> None:
             bilder[f"heizer:{typ}"] = "data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode()
     fotos_ordner = DATEN.parent / "speicher" / "fotos"
     for s in daten["speicher"]:
-        f = (s.get("katalog") or {}).get("foto")
+        f = s.get("foto") or (s.get("katalog") or {}).get("foto")
         if f and (fotos_ordner / f"{f}.jpg").exists():
             bilder[f] = "data:image/jpeg;base64," + base64.b64encode((fotos_ordner / f"{f}.jpg").read_bytes()).decode()
     if BILDER.exists():

@@ -185,3 +185,11 @@ def test_produktfotos():
     mit = [s for s in D["speicher"] if (s.get("katalog") or {}).get("foto")]
     assert len(mit) >= 40
     assert all((SP.ORDNER / "speicher" / "fotos" / f'{s["katalog"]["foto"]}.jpg').exists() for s in mit)
+
+
+def test_arge_fotos():
+    """Offizielle Produktfotos (ARGE-Stammdaten) gehen vor dem Katalogfoto – auch für Speicher ohne Katalogfoto."""
+    mit = [s for s in D["speicher"] if s.get("foto")]
+    assert len(mit) >= 50
+    assert all((SP.ORDNER / "speicher" / "fotos" / f'{s["foto"]}.jpg').exists() for s in mit)
+    assert SP.speicher_nach_id("swp-180-ek-1")["foto"]

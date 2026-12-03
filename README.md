@@ -26,12 +26,15 @@ Angezeigt werden in der ersten Ausbaustufe nur Wärmepumpenspeicher (Speicher au
 pip install -r requirements-dev.txt
 python tools/katalog_import.py Speicher_..._Gesamtkatalog.pdf EK_Speicher_..._Ergaenzungskatalog.pdf BO_..._Elektrosortiment.pdf
 python tools/speicher_import.py Kombinationsmöglichkeiten_Speicher_WP_MM.JJJJ.xlsm
+python tools/fotos_import.py <ARGE-Export-Ordner mit Speicher.xlsx und Bilder/>   # offizielle Produktfotos
+python tools/speicher_import.py                                                  # Fotos übernehmen
 python -m pytest -q
 ```
 
 Der Import schreibt `speicher/daten/speicher.json` und bettet Daten und Bilder in `speicher.html` ein.
 Ergänzungen ohne Codeänderung: `speicher/daten/speicher_im.json` (Daten aus Installationsanleitungen),
-`speicher/daten/speicher_eheizer_ergaenzung.json` (E-Heizer), `speicher/daten/speicher_stammdaten.csv` (SAP).
+`speicher/daten/speicher_eheizer_ergaenzung.json` (E-Heizer), `speicher/daten/speicher_stammdaten.csv` (SAP),
+`speicher/daten/speicher_fotos.json` (TTNr → Produktfoto aus den ARGE-Stammdaten).
 
 ---
 
