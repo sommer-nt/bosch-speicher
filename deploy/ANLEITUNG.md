@@ -33,7 +33,7 @@ Fertig: **https://speicher.sommer-nt.de** (zuerst die Passwortseite).
 
 | Aufgabe | Befehl (im Ordner `~/bosch-speicher/deploy`) |
 |---|---|
-| Neue Version einspielen | `git pull && docker compose -p speicher up -d --build` |
+| Neue Version einspielen | `~/bosch-speicher/deploy/update.sh` (holt Code, baut neu, prüft – aus jedem Ordner) |
 | Logs ansehen | `docker compose -p speicher logs -f app` |
 | Status | `docker compose -p speicher ps` |
 | Stoppen | `docker compose -p speicher down` |
