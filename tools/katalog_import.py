@@ -2,7 +2,7 @@
 
 Aufruf (mehrere Kataloge: ältester zuerst, spätere Angaben haben Vorrang):
     python tools/katalog_import.py Speicher_..._2026-03_..._Gesamtkatalog.pdf EK_Speicher_..._2026-07_..._Ergaenzungskatalog.pdf
-    python tools/speicher_import.py Speichermatrix_TT.MM.JJJJ.xlsx      # führt Matrix und Katalog zusammen
+    python tools/speicher_import.py Kombinationsmöglichkeiten_Speicher_WP_MM.JJJJ.xlsm      # führt Matrix und Katalog zusammen
 
 Schreibt
   * speicher/daten/speicher_katalog.json  – je Produktfamilie: Produkte (TTNr, Preis), technische Daten,

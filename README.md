@@ -25,7 +25,7 @@ Angezeigt werden in der ersten Ausbaustufe nur Wärmepumpenspeicher (Speicher au
 ```bash
 pip install -r requirements-dev.txt
 python tools/katalog_import.py Speicher_..._Gesamtkatalog.pdf EK_Speicher_..._Ergaenzungskatalog.pdf BO_..._Elektrosortiment.pdf
-python tools/speicher_import.py Speichermatrix_TT.MM.JJJJ.xlsx
+python tools/speicher_import.py Kombinationsmöglichkeiten_Speicher_WP_MM.JJJJ.xlsm
 python -m pytest -q
 ```
 

@@ -283,7 +283,7 @@ def _detail(s: dict, d: dict, F: dict, wp_id: str | None, mobil: bool) -> None:
 def _katalog_details(s: dict, d: dict, kat: dict) -> None:
     abw = SP.abweichungen(s["id"], d)
     if abw:
-        with st.expander(f"⚠ Matrix und Katalog widersprechen sich ({len(abw)})"):
+        with st.expander(f"⚠ Katalog weicht von der Matrix ab ({len(abw)}) – maßgeblich ist die Matrix"):
             st.dataframe([{"Wärmepumpe": SP.wp_nach_id(a["id"], d)["name"], "Matrix": a["matrix"],
                            "Katalog": a["katalog"]} for a in abw], hide_index=True, width="stretch")
     if kat.get("werte"):

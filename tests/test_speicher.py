@@ -98,11 +98,15 @@ def test_katalog_eingebunden():
     assert k["preis"] == 3073.0 and k["kern"]["volumen_l"] == "343,0" and k["kern"]["hoehe_mm"] == "1594"
     assert k["bilder"] and all(b.exists() for b in SP.bilder(s))
     assert any(z["ttnr"] == "8738212214" for z in k["zubehoer"])          # FLH 25 M
-    # Katalog ergänzt Freigaben, die in der Matrix fehlen (CS3800iAW ↔ WPS 390)
+    # seit Matrix 12.2026 in der Matrix freigegeben (CS3800iAW ↔ WPS 390)
     wp = next(w["id"] for w in D["wp"] if w["name"] == "CS3800iAW 4 O-S")
-    assert "wps-390-1-ep-1-c" not in [e["id"] for e in SP.speicher_fuer_wp(wp)["biv"]]
-    assert {"id": "wps-390-1-ep-1-c", "quelle": "katalog"}.items() <= next(
-        e for e in SP.speicher_fuer_wp(wp, katalog=True)["biv"] if e["id"] == "wps-390-1-ep-1-c").items()
+    assert {"id": "wps-390-1-ep-1-c", "quelle": "matrix"}.items() <= next(
+        e for e in SP.speicher_fuer_wp(wp)["biv"] if e["id"] == "wps-390-1-ep-1-c").items()
+    # Katalog ergänzt Freigaben, die in der Matrix fehlen (CS 7801i LW 6 ↔ HR 300)
+    lw6 = next(w["id"] for w in D["wp"] if w["familie"].startswith("CS 7801i") and str(w["groesse"]) == "6")
+    assert "hr-300" not in [e["id"] for e in SP.speicher_fuer_wp(lw6)["ww"]]
+    assert {"id": "hr-300", "quelle": "katalog"}.items() <= next(
+        e for e in SP.speicher_fuer_wp(lw6, katalog=True)["ww"] if e["id"] == "hr-300").items()
 
 
 def test_abweichung_matrix_katalog():
@@ -150,9 +154,9 @@ def test_eheizer_bp7_und_pf_solar():
 
 def test_kommentar_baureihe_und_erklaerung():
     cs3800_10 = next(w["id"] for w in D["wp"] if w["name"] == "CS3800iAW 10 O-T")
-    bh200 = SP.speicher_nach_id("bh-200-5-1-a")
-    assert "4-Punkt" in bh200["notiz"][cs3800_10] and cs3800_10 in bh200["notiz_baureihe"]
-    assert "Trennpuffer" in D["erklaerungen"]["4-Punkt"]
+    bst = SP.speicher_nach_id("bst-50-ehp-50")
+    assert "Pendelpuffer" in bst["notiz"][cs3800_10] and cs3800_10 in bst["notiz_baureihe"]
+    assert "Trennpuffer" in D["erklaerungen"]["4-Punkt"] and "Pendelpuffer" in D["erklaerungen"]
 
 
 def test_nur_wp_speicher():

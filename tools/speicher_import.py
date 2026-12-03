@@ -1,7 +1,7 @@
 """Speichermatrix (Excel von Matthias Spies) in die Datenbasis der Speicherauswahl übernehmen.
 
 Aufruf:
-    python tools/speicher_import.py Speichermatrix_TT.MM.JJJJ.xlsx [--stammdaten SAP.csv]
+    python tools/speicher_import.py Kombinationsmöglichkeiten_Speicher_WP_MM.JJJJ.xlsm [--stammdaten SAP.csv]
 
 Schreibt
   * speicher/daten/speicher.json   – Datenbasis für die Streamlit-Seite
@@ -696,9 +696,12 @@ def baue(xlsx: Path, stammdaten: Path) -> dict:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         wb = openpyxl.load_workbook(xlsx)
-    blaetter = {ws.title.lower(): ws for ws in wb.worksheets}
-    ws1 = next(ws for t, ws in blaetter.items() if "speicher" in t and "heizer" not in t)
-    ws2 = next(ws for t, ws in blaetter.items() if "heizer" in t)
+    # nur sichtbare Blätter; „NEU_Zusammenfassung Speicher“ bzw. „Zusammenfassung_E-Heizer“ bevorzugt
+    # (die .xlsm ab 12.2026 enthält zusätzlich versteckte Blätter wie „Speicherauswahl“)
+    blaetter = {ws.title.lower(): ws for ws in wb.worksheets if ws.sheet_state == "visible"}
+    ws1 = blaetter.get("neu_zusammenfassung speicher") or next(
+        ws for t, ws in blaetter.items() if "speicher" in t and "heizer" not in t)
+    ws2 = blaetter.get("zusammenfassung_e-heizer") or next(ws for t, ws in blaetter.items() if "heizer" in t)
     wps, speicher, hinweise = lese_matrix(ws1)
     heizer, eintraege, allg = lese_heizer(ws2)
     speicher = zusammenfuehren(speicher, eintraege)
@@ -708,7 +711,7 @@ def baue(xlsx: Path, stammdaten: Path) -> dict:
             if t in sd:
                 s["daten"] = sd[t]
                 break
-    stand = re.search(r"(\d{2}\.\d{2}\.\d{4})", xlsx.name)
+    stand = re.search(r"((?:\d{2}\.)?\d{2}\.\d{4})", xlsx.name)
     return {
         "quelle": xlsx.name,
         "stand": stand.group(1) if stand else "",
@@ -752,7 +755,7 @@ def html_einbetten(daten: dict) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("xlsx", type=Path, nargs="?", help="Speichermatrix (.xlsx); ohne Angabe nur HTML neu einbetten")
+    ap.add_argument("xlsx", type=Path, nargs="?", help="Speichermatrix (.xlsx/.xlsm); ohne Angabe nur HTML neu einbetten")
     ap.add_argument("--stammdaten", type=Path, default=STAMMDATEN)
     a = ap.parse_args()
     if a.xlsx:
